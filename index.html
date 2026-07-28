@@ -1,0 +1,619 @@
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belissima Festas LTDA | Decoração e Organização de Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8C2542;
+            --primary-dark: #63192E;
+            --primary-light: #F9ECEF;
+            --accent: #D4AF37;
+            --accent-light: #FDF8E7;
+            --text-dark: #2B2B2B;
+            --text-muted: #666666;
+            --bg-light: #FAFAFA;
+            --white: #FFFFFF;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 16px 32px rgba(140,37,66,0.12);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            opacity: 0.92;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent);
+            color: var(--text-dark);
+            font-weight: 700;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212,175,55,0.6);
+            background-color: #e0b83d;
+        }
+
+        /* Container General */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section (TOP PRIORITIZED) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2.2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(140,37,66,0.3);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-dark);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Company Registration Details Section */
+        .details-section {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            background-color: var(--bg-light);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item span {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: #D1FAE5;
+            color: #065F46;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Contact & Location Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .contact-list svg {
+            flex-shrink: 0;
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #25D366;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebc57;
+        }
+
+        /* Correspondence Box */
+        .correspondence-box {
+            background: var(--accent-light);
+            border: 1px dashed var(--accent);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .correspondence-box h4 {
+            color: #8A6D3B;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .correspondence-box p {
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .details-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                ✨ Belissima <span>Festas</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#servicos">Principais Serviços</a></li>
+                <li><a href="#empresa">Dados de Registro</a></li>
+                <li><a href="#contato">Contato & Endereço</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Belissima Festas LTDA</h1>
+            <p>Especialistas em tornar seus momentos especiais em memórias inesquecíveis. Organização, artigos e decoração completa para festas e eventos.</p>
+            <a href="https://wa.me/5573988341431" target="_blank" class="cta-button">
+                💬 Fale pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- Top Topic: Principais Serviços -->
+        <section id="servicos">
+            <div class="section-header">
+                <span class="section-badge">O que fazemos</span>
+                <h2 class="section-title">Principais Serviços</h2>
+                <p class="section-desc">Oferecemos soluções completas com qualidade, dedicação e sofisticação para o seu evento.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Serviço 1 -->
+                <div class="service-card">
+                    <div class="service-icon">🎈</div>
+                    <h3>Decoração Temática e Cenografia</h3>
+                    <p>Planejamento visual e montagem de decorações exclusivas para aniversários, casamentos, noivados, chás de bebê e eventos corporativos.</p>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="service-card">
+                    <div class="service-icon">🪑</div>
+                    <h3>Aluguel de Artigos e Mobiliário</h3>
+                    <p>Locação de painéis, mesas, louças, suportes para doces, arranjos florais, iluminação e peças decorativas de alto padrão.</p>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="service-card">
+                    <div class="service-icon">🎁</div>
+                    <h3>Kits "Pegue e Monte"</h3>
+                    <p>Kits práticos e charmosos selecionados para quem deseja praticidade na montagem de sua mini table ou celebração íntima.</p>
+                </div>
+
+                <!-- Serviço 4 -->
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Assessoria e Organização de Eventos</h3>
+                    <p>Acompanhamento e suporte logístico para garantir que cada detalhe do seu evento aconteça perfeitamente conforme o planejado.</p>
+                </div>
+
+                <!-- Serviço 5 -->
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Ambientação e Balões Personalizados</h3>
+                    <p>Arranjos de balões desconstruídos, arcos orgânicos, personalizados e ambientação luminosa moderna.</p>
+                </div>
+
+                <!-- Serviço 6 -->
+                <div class="service-card">
+                    <div class="service-icon">🍰</div>
+                    <h3>Consultoria de Temas e Layout</h3>
+                    <p>Desenvolvimento do conceito visual do evento com orientação de paleta de cores e distribuição espacial dos móveis e atrações.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Registration Details -->
+        <section id="empresa" style="margin-top: 5rem;">
+            <div class="section-header">
+                <span class="section-badge">Transparência & Registro</span>
+                <h2 class="section-title">Informações do Registro Cadastral</h2>
+                <p class="section-desc">Dados oficiais e atualizados do CNPJ da empresa perante os órgãos competentes.</p>
+            </div>
+
+            <div class="details-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--bg-light); padding-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h3 style="color: var(--primary-dark); font-size: 1.4rem;">Belissima Festas LTDA</h3>
+                        <span style="color: var(--text-muted); font-weight: 500;">CNPJ: 50.337.647/0001-81</span>
+                    </div>
+                    <div>
+                        <span class="status-badge">SITUAÇÃO: ATIVA</span>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Razão Social</label>
+                        <span>Belissima Festas LTDA</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Nome Fantasia</label>
+                        <span>Belissima Festas</span>
+                    </div>
+                    <div class="info-item">
+                        <label>CNPJ</label>
+                        <span>50.337.647/0001-81</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Data de Abertura</label>
+                        <span>17/04/2023</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Porte da Empresa</label>
+                        <span>Micro Empresa (ME)</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Natureza Jurídica</label>
+                        <span>Sociedade Empresária Limitada</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Opção pelo Simples</label>
+                        <span>Sim (desde 17/04/2023)</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Opção pelo MEI</label>
+                        <span>Não</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Capital Social</label>
+                        <span>R$ 30.000,00</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Tipo de Estabelecimento</label>
+                        <span>Matriz</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Data Situação Cadastral</label>
+                        <span>17/04/2023</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Contacts -->
+        <section id="contato" style="margin-top: 4rem;">
+            <div class="section-header">
+                <span class="section-badge">Atendimento</span>
+                <h2 class="section-title">Contatos e Localização</h2>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Card Contato -->
+                <div class="contact-card">
+                    <h3>📞 Canais de Contato</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <div>
+                                <strong>Telefone / WhatsApp:</strong><br>
+                                (73) 98834-1431<br>
+                                <a href="https://wa.me/5573988341431" target="_blank" class="btn-whatsapp">Conversar via WhatsApp</a>
+                            </div>
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <div>
+                                <strong>E-mail Contábil / Comercial:</strong><br>
+                                <a href="mailto:gs.contabilidade@outlook.com" style="color: var(--primary); text-decoration: none;">gs.contabilidade@outlook.com</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card Localização -->
+                <div class="contact-card">
+                    <h3>📍 Localização</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <div>
+                                <strong>Endereço:</strong><br>
+                                Rua Iraci, 112-C<br>
+                                Bairro Centro<br>
+                                Iguaí - BA, CEP: 45280-000
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="correspondence-box">
+                        <h4>✉️ Endereço para Correspondência</h4>
+                        <p>
+                            Belissima Festas LTDA<br>
+                            Rua Iraci, 112-C - Centro<br>
+                            Iguaí - BA<br>
+                            CEP: 45280-000
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p><strong>Belissima Festas LTDA</strong> &copy; CNPJ: 50.337.647/0001-81</p>
+            <p>Rua Iraci, 112-C, Centro, Iguaí - BA | Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("HTML file index.html successfully generated.")
